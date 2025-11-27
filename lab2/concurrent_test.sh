@@ -6,7 +6,7 @@ echo "=== 并发ECHO测试 ==="
 echo "启动 $NUM_CLIENTS 个并行客户端"
 # 并发执行多个 simple_test.sh
 for ((i=0; i<NUM_CLIENTS; i++)); do
-    ./simple_test.sh "${MESSAGES[$i]}" &
+    ./echo_client "${MESSAGES[$i]}" &
 done
 # 等待所有后台进程完成
 echo "等待所有测试完成..."
