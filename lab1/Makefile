@@ -14,7 +14,7 @@ debug: CFLAGS += -g -DDEBUG
 debug: $(TARGET)
 
 clean:
-	rm -f $(TARGET) *.o core
+	rm -f $(TARGET) *.o echo_client
 
 run: $(TARGET)
 	./$(TARGET)
