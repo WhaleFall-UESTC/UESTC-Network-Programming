@@ -1,16 +1,16 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <unistd.h>     // For close()
-#include <arpa/inet.h>  // For sockaddr_in, inet_ntop
-#include <sys/socket.h> // For socket(), bind(), listen(), accept(), recv(), send()
-#include <sys/time.h>   // For struct timeval (optional, but good practice for select)
-#include <sys/types.h>  // For types like socklen_t
+#include <unistd.h>     
+#include <arpa/inet.h>  
+#include <sys/socket.h>
+#include <sys/time.h> 
+#include <sys/types.h>
 #include <errno.h>
 
 #define PORT 8080        // 服务器监听端口
 #define BUFFER_SIZE 1024 // 数据缓冲区大小
-#define MAX_CLIENTS 30   // 最大客户端连接数（这里只是一个概念上的限制，fd_set实际由FD_SETSIZE限制）
+#define MAX_CLIENTS 30   // 最大客户端连接数
 
 int main()
 {
@@ -28,9 +28,7 @@ int main()
     int max_sd;        // 最大的文件描述符值，select需要这个参数
 
     // 1. 创建监听套接字
-    // AF_INET: IPv4协议族
-    // SOCK_STREAM: 面向连接的字节流套接字 (TCP)
-    // 0: 默认协议 (TCP)
+    // IPv4协议族,面向连接的字节流套接字,TCP
     if ((listen_fd = socket(AF_INET, SOCK_STREAM, 0)) == -1)
     {
         perror("*socket* creation failed");
@@ -48,7 +46,7 @@ int main()
     }
 
     // 2. 配置服务器地址结构
-    memset(&server_addr, 0, sizeof(server_addr)); // 清零
+    memset(&server_addr, 0, sizeof(server_addr));
     server_addr.sin_family = AF_INET;             // IPv4
     server_addr.sin_addr.s_addr = INADDR_ANY;     // 绑定到所有可用网络接口
     server_addr.sin_port = htons(PORT);           // 端口号，htons将主机字节序转为网络字节序
@@ -83,11 +81,6 @@ int main()
         read_fds = master_fds; // 每次循环开始时，将主集合复制到read_fds，因为select会修改read_fds
 
         // 5. 调用select等待文件描述符就绪
-        // 第一个参数: 最大的文件描述符值 + 1
-        // 第二个参数: 读集合
-        // 第三个参数: 写集合 (本例未使用)
-        // 第四个参数: 异常集合 (本例未使用)
-        // 第五个参数: 超时时间 (NULL表示无限等待)
         printf("\nWaiting on select... (max_sd = %d)\n", max_sd);
         int activity = select(max_sd + 1, &read_fds, NULL, NULL, NULL);
 

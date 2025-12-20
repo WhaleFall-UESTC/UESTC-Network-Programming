@@ -3,7 +3,7 @@
 SERVER_TARGET="time_server"
 CLIENT_TARGET="time_client"
 LOCAL_SERVER_IP="127.0.0.1"
-PUBLIC_TIME_SERVER_IP="132.163.97.1" # time.nist.gov
+# PUBLIC_TIME_SERVER_IP="132.163.97.1" # time.nist.gov
 
 # 函数：打印消息并退出
 die() {
@@ -17,8 +17,6 @@ make all || die "Compilation failed."
 echo "Compilation successful."
 
 echo "--- Starting TIME server in background ---"
-# 注意：绑 定UDP端口37可能需要 root 权限。
-# 我们尝试直接运行，如果权限失败，用户需要手动使用 sudo
 echo "Attempting to start server. If it fails with 'bind failed: Permission denied',"
 echo "you may need to run this script with 'sudo ./test.sh'."
 # 启动服务器到后台，并获取其PID
@@ -48,10 +46,10 @@ else
     echo "Client test against local server failed."
 fi
 
-echo "--- Testing connectivity to a public TIME server for comparison (optional) ---"
-echo "Note: This runs if your local server is not occupying port 37 or runs on a different interface."
-echo "Using $PUBLIC_TIME_SERVER_IP."
-./$CLIENT_TARGET $PUBLIC_TIME_SERVER_IP
+# echo "--- Testing connectivity to a public TIME server for comparison (optional) ---"
+# echo "Note: This runs if your local server is not occupying port 37 or runs on a different interface."
+# echo "Using $PUBLIC_TIME_SERVER_IP."
+# ./$CLIENT_TARGET $PUBLIC_TIME_SERVER_IP
 
 if [ $? -eq 0 ]; then
     echo "Client test against public server successful."

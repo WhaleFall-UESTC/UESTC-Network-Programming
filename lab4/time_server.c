@@ -8,7 +8,7 @@
 #include <time.h>  // For time() function
 #include <errno.h> // For error handling
 
-#define TIME_PORT 37                        // TIME 服务的标准端口号
+#define TIME_PORT 3737                      // TIME 服务的标准端口号
 #define BUFFER_SIZE 256                     // 服务器接收数据包的缓冲区大小，TIME 协议通常不需要接收数据，但为了通用性保留
 #define NTP_TO_UNIX_EPOCH_DIFF 2208988800UL // 1900年1月1日到1970年1月1日之间的秒数差
 

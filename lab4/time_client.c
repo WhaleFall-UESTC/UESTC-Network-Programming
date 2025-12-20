@@ -9,7 +9,7 @@
 #include <errno.h>    // For error codes like EWOULDBLOCK
 #include <sys/time.h> // For struct timeval
 
-#define TIME_PORT 37      // TIME 服务的标准端口号
+#define TIME_PORT 3737    // TIME 服务的标准端口号
 #define BUFFER_SIZE 4     // TIME 服务返回一个 32 位无符号整数
 #define TIMEOUT_SECONDS 5 // 接收超时时间
 
