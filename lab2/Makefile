@@ -16,11 +16,6 @@ clean:
 run: $(TARGET)
 	./$(TARGET)
 
-test: $(TARGET)
-	@echo "=== 运行简单测试 ==="
-	chmod +x simple_test.sh
-	./simple_test.sh $(ECHO)
-
 test_interactive: $(TARGET)
 	@echo "=== 运行交互式测试 ==="
 	chmod +x interactive_test.sh
