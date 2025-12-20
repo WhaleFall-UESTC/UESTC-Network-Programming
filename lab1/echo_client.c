@@ -66,7 +66,7 @@ int main(int argc, char *argv[])
     server_addr.sin_family = AF_INET;
     server_addr.sin_port = htons(DEFAULT_PORT);
 
-    // 修复: 使用正确的hostent结构
+    // 填充服务器IP地址，IPv4
     if (server->h_addrtype == AF_INET)
     {
         memcpy(&server_addr.sin_addr.s_addr, server->h_addr_list[0], server->h_length);
@@ -78,7 +78,7 @@ int main(int argc, char *argv[])
         return EXIT_FAILURE;
     }
 
-    // 连接服务器
+    // 连接服务器，三次握手
     if (connect(client_socket, (struct sockaddr *)&server_addr, sizeof(server_addr)) < 0)
     {
         perror("连接服务器失败");
